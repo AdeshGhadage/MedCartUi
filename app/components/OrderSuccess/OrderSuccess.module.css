@@ -1,0 +1,201 @@
+.container {
+  background: linear-gradient(180deg, #037253 0%, #05CD7C 100%);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.confettiPiece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--color);
+  animation: confettiExplode 2s ease-out infinite;
+  animation-delay: var(--delay);
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+}
+
+.confettiPiece:nth-child(1) { 
+  transform: rotate(45deg); 
+}
+.confettiPiece:nth-child(2) { 
+  border-radius: 50%; 
+}
+.confettiPiece:nth-child(3) { 
+  transform: rotate(30deg); 
+}
+.confettiPiece:nth-child(4) { 
+  border-radius: 50%; 
+}
+.confettiPiece:nth-child(5) { 
+  transform: rotate(60deg); 
+}
+.confettiPiece:nth-child(6) { 
+  border-radius: 50%; 
+}
+.confettiPiece:nth-child(7) { 
+  transform: rotate(15deg); 
+}
+.confettiPiece:nth-child(8) { 
+  border-radius: 50%; 
+}
+
+@keyframes confettiExplode {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--x, 0)), calc(-50% + var(--y, 0))) rotate(var(--rotate, 0deg)) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x, 0) * 1.5), calc(-50% + var(--y, 0) * 1.5)) rotate(calc(var(--rotate, 0deg) * 2)) scale(0.8);
+  }
+}
+
+.checkmarkContainer {
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+
+.checkmark {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border: 4px solid white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.greatJob {
+  color: white;
+  font-size: 16px;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.orderTitle {
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.notification {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  /* max-width: 400px; */
+  margin-bottom: 24px;
+}
+
+.prescriptionCard {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  /* max-width: 400px; */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.prescriptionImage {
+  background: #FAFAFA;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 27px auto 27px auto;
+  position: relative;
+  max-width: 50%;
+  min-height: 100px;
+}
+
+.rxBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+  font-style: italic;
+}
+
+.docLines {
+  margin-left: 30px;
+  margin-top: 8px;
+}
+
+.line {
+  height: 2px;
+  background: #E0E0E0;
+  margin-bottom: 8px;
+  border-radius: 1px;
+}
+
+.line:nth-child(1) { width: 80%; }
+.line:nth-child(2) { width: 60%; }
+.line:nth-child(3) { width: 70%; }
+.line:nth-child(4) { width: 40%; }
+
+.signature {
+  position: absolute;
+  bottom: 30px;
+  right: 16px;
+}
+
+.stampArea {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+}
+
+.stamp {
+  width: 30px;
+  height: 20px;
+  background: linear-gradient(135deg, #FF4444 50%, #00AA00 50%);
+  border-radius: 2px;
+}
+
+.prescriptionText {
+  color: var(--text-gray);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 32px 16px;
+    min-height: auto;
+  }
+
+  .orderTitle {
+    font-size: 18px;
+  }
+
+  .prescriptionCard {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,41 @@
+.pageContainer {
+  min-height: 100vh;
+  background: #F5F5F5;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.leftPanel {
+  background: #05CD7C;
+}
+
+.rightPanel {
+  background: white;
+  padding: 24px;
+  /* max-height: calc(100vh - 60px); */
+  overflow-y: auto;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .mainContent {
+    grid-template-columns: 1fr;
+  }
+
+  .leftPanel {
+    min-height: auto;
+  }
+
+  .rightPanel {
+    padding: 20px 16px;
+    max-height: none;
+    padding-bottom: 100px;
+  }
+}

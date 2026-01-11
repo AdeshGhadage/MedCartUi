@@ -1,63 +1,84 @@
-import Image from "next/image";
+import styles from './page.module.css';
+import Header from './components/Header/Header';
+import OrderSuccess from './components/OrderSuccess/OrderSuccess';
+import DeliveryInfo from './components/DeliveryInfo/DeliveryInfo';
+import OrderSummary from './components/OrderSummary/OrderSummary';
+import PaymentInfo from './components/PaymentInfo/PaymentInfo';
+import ActionButtons from './components/ActionButtons/ActionButtons';
+
+// Sample order data
+const orderData = {
+  orderNumber: '122334455',
+  delivery: {
+    label: 'Home',
+    address: 'Singhal General store',
+    fullAddress: 'Singhal General store, Varun Path, Varun Nagar, JAIPUR, RAJASTHAN, 302020, India',
+    expectedDelivery: '25 Dec \'25 - 27 Dec \'25'
+  },
+  items: [
+    {
+      id: '1',
+      name: 'Dolo 500 Tablet',
+      description: 'Pain killer'
+    }
+  ],
+  moreItemsCount: 4,
+  priceBreakdown: [
+    { label: 'Item total (MRP)', value: '₹4274.43' },
+    { label: 'Handling charges', value: '₹45' },
+    { label: 'Total Discount:', value: '-₹50', isDiscount: true, isGreen: true },
+    { label: 'Coupon Code', value: '-₹70', isGreen: true },
+    { label: 'Medcart Credits', value: '-₹70', isGreen: true },
+    { label: 'Shipping fee', value: '₹12' }
+  ],
+  totalAmount: '₹1,999.00',
+  savedAmount: '₹577.00',
+  payment: {
+    method: 'UPI',
+    source: 'Slice cc (XX9395)',
+    transactionId: '123456789012345',
+    date: '29 Dec \'25 8:10 PM'
+  }
+};
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.pageContainer}>
+      <Header />
+      
+      <main className={styles.mainContent}>
+        {/* Left Panel - Success Message */}
+        <div className={styles.leftPanel}>
+          <OrderSuccess 
+            orderNumber={orderData.orderNumber}
+          />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Right Panel - Order Details */}
+        <div className={styles.rightPanel}>
+          <DeliveryInfo 
+            label={orderData.delivery.label}
+            address={orderData.delivery.address}
+            fullAddress={orderData.delivery.fullAddress}
+            expectedDelivery={orderData.delivery.expectedDelivery}
+          />
+
+          <OrderSummary 
+            items={orderData.items}
+            moreItemsCount={orderData.moreItemsCount}
+            priceBreakdown={orderData.priceBreakdown}
+            totalAmount={orderData.totalAmount}
+            savedAmount={orderData.savedAmount}
+          />
+
+          <PaymentInfo 
+            paymentMethod={orderData.payment.method}
+            paymentSource={orderData.payment.source}
+            transactionId={orderData.payment.transactionId}
+            date={orderData.payment.date}
+          />
+
+          <ActionButtons />
         </div>
       </main>
     </div>

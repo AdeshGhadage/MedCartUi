@@ -1,0 +1,172 @@
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border-gray);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  display: flex;
+  align-items: center;
+}
+
+.logoText {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-green);
+}
+
+.trademark {
+  font-size: 10px;
+  color: var(--primary-green);
+}
+
+.deliveryLocation {
+  display: flex;
+  flex-direction: column;
+  padding-left: 24px;
+  border-left: 1px solid var(--border-gray);
+  flex-shrink: 0;
+}
+
+.deliveryLabel {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.locationSelect {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.locationText {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.dropdownIcon {
+  margin-top: 2px;
+}
+
+.searchBar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 500px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.searchInput::placeholder {
+  color: var(--text-light);
+}
+
+.searchButton {
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-dark);
+  padding: 8px;
+}
+
+.actionBtn:hover {
+  color: var(--primary-green);
+}
+
+.sellerBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text-dark);
+  padding: 8px;
+}
+
+.sellerBtn:hover {
+  color: var(--primary-green);
+}
+
+.moreBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  /* .deliveryLocation {
+    display: none;
+  } */
+  
+  .searchBar {
+    max-width: 300px;
+  }
+  
+  .sellerBtn span {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    display: none;
+  }
+}

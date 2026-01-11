@@ -1,0 +1,45 @@
+.container {
+  display: flex;
+  gap: 16px;
+}
+
+.exploreBtn {
+  flex: 1;
+  padding: 14px 24px;
+  background: transparent;
+  border: 2px solid #60096A;
+  border-radius: 8px;
+  color: #60096A;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exploreBtn:hover {
+  background: #B311C5;
+  color: white;
+}
+
+.trackBtn {
+  flex: 1;
+  padding: 14px 24px;
+  background: linear-gradient(270deg, #B311C5 0%, #6E0B78 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trackBtn:hover {
+  background: #B311C5;
+}
+
+@media (max-width: 480px) {
+  .container {
+    flex-direction: column;
+  }
+}

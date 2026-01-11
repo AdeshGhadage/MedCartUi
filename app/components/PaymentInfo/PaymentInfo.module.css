@@ -1,0 +1,23 @@
+.container {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.source {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.detail {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-bottom: 2px;
+}
